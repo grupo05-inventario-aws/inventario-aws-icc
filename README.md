@@ -225,4 +225,7 @@ Las siguientes funcionalidades previstas son:
 
 **Grupo 05 — Infraestructura como Código**
 
-El repositorio se organiza por áreas de responsabilidad: arquitectura, redes, seguridad, automatización y documentación. El historial de Git registra los cambios efectivamente realizados.
+-	ALCALDE NAVARRO SEBASTIAN
+-	ANTON FIGUEROA SANTIAGO
+-	SACRAMENTO CHIGNE JOEL
+-	PAREDES CAJO JEFFRY
