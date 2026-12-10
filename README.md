@@ -226,9 +226,3 @@ Las siguientes funcionalidades previstas son:
 **Grupo 05 — Infraestructura como Código**
 
 El repositorio se organiza por áreas de responsabilidad: arquitectura, redes, seguridad, automatización y documentación. El historial de Git registra los cambios efectivamente realizados.
-
-## 14. Estado general
-
-**Proyecto en desarrollo — Sprint 1: infraestructura de red AWS con Terraform.**
-
-La arquitectura completa constituye el diseño de referencia del sistema. La implementación actual representa una parte de esa arquitectura y continuará ampliándose progresivamente.
