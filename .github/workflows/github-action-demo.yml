@@ -57,7 +57,6 @@ jobs:
             echo "Pipeline del Grupo 05 finalizado"
             echo "Rama ejecutada: ${{github.ref_name}}"
             echo "Commit: ${{github.sha}}"
-            echo "Profe tengo sueño :("
 
         - name: Mostrar configuración del proyecto AWS
           env:

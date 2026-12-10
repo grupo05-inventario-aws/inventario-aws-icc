@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventario AWS | Grupo 05</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>INVENTARIO</h2>
+        <span>Grupo 05 | AWS</span>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#productos">Productos</a>
+            <a href="#sucursales">Sucursales</a>
+            <a href="#movimientos">Movimientos</a>
+            <a href="#inventario">Inventario</a>
+            <a href="#historial">Historial</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Infraestructura como Código
+        </div>
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <small>SISTEMA DE GESTIÓN</small>
+                <h1>Control de inventario</h1>
+            </div>
+
+            <span class="badge">Grupo 05</span>
+        </header>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+
+        {% endwith %}
+
+        <section id="dashboard" class="cards">
+
+            <article class="card">
+                <span>Productos registrados</span>
+                <strong>{{ indicadores.productos }}</strong>
+            </article>
+
+            <article class="card">
+                <span>Sucursales</span>
+                <strong>{{ indicadores.sucursales }}</strong>
+            </article>
+
+            <article class="card">
+                <span>Unidades disponibles</span>
+                <strong>{{ indicadores.stock }}</strong>
+            </article>
+
+            <article class="card">
+                <span>Movimientos</span>
+                <strong>{{ indicadores.movimientos }}</strong>
+            </article>
+
+        </section>
+
+        <div class="grid">
+
+            <section class="panel" id="productos">
+
+                <h2>Registrar producto</h2>
+
+                <form method="POST" action="/productos">
+
+                    <label>Código</label>
+                    <input name="codigo" required maxlength="30">
+
+                    <label>Nombre</label>
+                    <input name="nombre" required maxlength="100">
+
+                    <label>Categoría</label>
+                    <input name="categoria" required maxlength="80">
+
+                    <button>Registrar producto</button>
+
+                </form>
+
+            </section>
+
+            <section class="panel" id="sucursales">
+
+                <h2>Registrar sucursal</h2>
+
+                <form method="POST" action="/sucursales">
+
+                    <label>Nombre de sucursal</label>
+                    <input name="nombre" required maxlength="100">
+
+                    <button>Registrar sucursal</button>
+
+                </form>
+
+                <h3>Sucursales registradas</h3>
+
+                {% for sucursal in sucursales %}
+                    <p>{{ sucursal.nombre }}</p>
+                {% else %}
+                    <p>No existen sucursales registradas.</p>
+                {% endfor %}
+
+            </section>
+
+            <section class="panel" id="movimientos">
+
+                <h2>Registrar movimiento</h2>
+
+                <form method="POST" action="/movimientos">
+
+                    <label>Producto</label>
+
+                    <select name="producto_id" required>
+
+                        {% for producto in productos %}
+
+                            <option value="{{ producto.id }}">
+                                {{ producto.nombre }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label>Sucursal</label>
+
+                    <select name="sucursal_id" required>
+
+                        {% for sucursal in sucursales %}
+
+                            <option value="{{ sucursal.id }}">
+                                {{ sucursal.nombre }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label>Tipo de movimiento</label>
+
+                    <select name="tipo">
+                        <option value="ENTRADA">Entrada</option>
+                        <option value="SALIDA">Salida</option>
+                    </select>
+
+                    <label>Cantidad</label>
+
+                    <input type="number"
+                           name="cantidad"
+                           min="1"
+                           required>
+
+                    <button>Registrar movimiento</button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <section class="panel" id="inventario">
+
+            <h2>Inventario por sucursal</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Sucursal</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in inventarios %}
+
+                            <tr>
+                                <td>{{ item.producto.codigo }}</td>
+                                <td>{{ item.producto.nombre }}</td>
+                                <td>{{ item.producto.categoria }}</td>
+                                <td>{{ item.sucursal.nombre }}</td>
+                                <td>{{ item.stock }}</td>
+
+                                <td>
+                                    {% if item.stock < 10 %}
+                                        <span class="warning">Stock bajo</span>
+                                    {% else %}
+                                        <span class="available">Disponible</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    No existen movimientos de inventario.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="historial">
+
+            <h2>Últimos movimientos</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Fecha UTC</th>
+                            <th>Producto</th>
+                            <th>Sucursal</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for movimiento in movimientos %}
+
+                            <tr>
+                                <td>
+                                    {{ movimiento.fecha.strftime('%d/%m/%Y %H:%M') }}
+                                </td>
+
+                                <td>
+                                    {{ movimiento.inventario.producto.nombre }}
+                                </td>
+
+                                <td>
+                                    {{ movimiento.inventario.sucursal.nombre }}
+                                </td>
+
+                                <td>{{ movimiento.tipo }}</td>
+
+                                <td>{{ movimiento.cantidad }}</td>
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No hay movimientos registrados.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Grupo 05 · Sistema Web de Gestión de Inventario · 2026
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

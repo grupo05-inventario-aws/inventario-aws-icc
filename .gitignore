@@ -21,3 +21,30 @@ crash.*.log
 # Archivos de credenciales
 .env
 .env.*
+
+# Permitir plantilla de variables de entorno
+!.env.example
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.venv/
+# Terraform - archivos sensibles y temporales
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
